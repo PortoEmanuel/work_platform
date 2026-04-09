@@ -11,3 +11,6 @@ media_volume/
 .env
 .env
 db.sqlite3
+.env
+db.sqlite3
+__pycache__/
