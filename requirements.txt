@@ -1,0 +1,20 @@
+# Web Framework
+django
+django-environ
+
+# Banco de Dados
+psycopg2-binary
+
+# Inteligência Artificial e Markdown
+groq
+markdown
+
+# Automação e Scraping
+selenium
+playwright
+webdriver-manager
+beautifulsoup4
+requests
+
+# Utilitários
+python-dotenv

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: work_postgres_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=work_db
+      - POSTGRES_USER=emanuel
+      - POSTGRES_PASSWORD=suasenhaforte
+    networks:
+      - work_platform_default
+
+  work_app:
+    build: ./app
+    container_name: work_django_app
+    volumes:
+      - ./app:/code
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DB_NAME=work_db
+      - DB_USER=emanuel
+      - DB_PASSWORD=suasenhaforte
+      - DB_HOST=db
+    command: python manage.py runserver 0.0.0.0:8001
+    restart: always
+    ports:
+      - "8001:8001"
+    depends_on:
+      - db
+    networks:
+      - work_platform_default
+      - rede_global_porto
+
+networks:
+  work_platform_default:
+    driver: bridge
+  rede_global_porto:
+    external: true
+
+volumes:
+  postgres_data:
